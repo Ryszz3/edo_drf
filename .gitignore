@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Test, lint, and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local settings and logs
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.log
+
+# Django database and uploaded files
+/edo/db.sqlite3
+/edo/db.sqlite3-journal
+/edo/db.sqlite3-shm
+/edo/db.sqlite3-wal
+/edo/word_uploads/
+/edo/word/word_uploads/
+
+# PyCharm
+.idea/

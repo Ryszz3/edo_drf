@@ -1,0 +1,5 @@
+<form method="post" action="{% url 'word:upload_word' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit"> Отправить </button>
+</form>

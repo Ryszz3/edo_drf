@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация и вход</title>
+</head>
+<body>
+    <main>
+        <button type="button" id="show-register">Регистрация</button>
+        <button type="button" id="show-login">Вход</button>
+
+        <section id="register-panel"{% if show_login %} hidden{% endif %}>
+            {% include "register.html" with form=register_form %}
+        </section>
+
+        <section id="login-panel"{% if not show_login %} hidden{% endif %}>
+            {% include "login.html" with form=login_form %}
+        </section>
+    </main>
+
+    <script>
+        const registerPanel = document.getElementById('register-panel');
+        const loginPanel = document.getElementById('login-panel');
+
+        document.getElementById('show-register').addEventListener('click', () => {
+            registerPanel.hidden = false;
+            loginPanel.hidden = true;
+        });
+
+        document.getElementById('show-login').addEventListener('click', () => {
+            registerPanel.hidden = true;
+            loginPanel.hidden = false;
+        });
+    </script>
+
+
+</body>
+</html>

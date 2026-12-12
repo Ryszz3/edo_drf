@@ -1,0 +1,16 @@
+
+<h1>Вход</h1>
+
+{% if user.is_authenticated %}
+    <p>Вы вошли как {{ user.get_username }}.</p>
+    <form method="post" action="{% url 'user:logout' %}">
+        {% csrf_token%}
+        <button type="submit">Выйти</button>
+    </form>
+{% else %}
+    <form method="post" action="{% url 'user:login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Войти</button>
+    </form>
+{% endif %}
